@@ -9,6 +9,9 @@ export async function generateGrant(PDFDocument, templateBytes, charity, grant) 
   if (!["State Funded","Turn-Around"].includes(grant.type) || !["Aerie","Auxiliary","Joint"].includes(grant.organization)) throw new Error("Invalid grant type or submitting organization.");
   const doc = await PDFDocument.load(templateBytes);
   const form = doc.getForm();
+  for (const name of [...Object.values(FUNDS),"Check Box7","Check Box8","StateProv Funded","Earmarked","TurnAround DOES NOT REQUIRE STATEPROV APPROVAL","Research","Educational Materials","EquipmentSupplies","Aerie","Auxiliary","Joint"]) form.getCheckBox(name).uncheck();
+  form.getTextField("OR Canadian Registration").setText("");
+  form.getTextField("StateProvincial Funds Requested").setText("");
   const values = {"DepartmentSite":charity.department,"Address":charity.address,"City":charity.city,"StateProv":charity.state,"Zip":charity.zip,"Contact":charity.contact,"Phone":charity.phone,"Email address for organizations contact":charity.email,"Check Payable to 1":charity.payee,"Club Name":"Huntsville","undefined_3":"3263","Presentation Date checks must be cashed within 90 days of issue date 1":grant.presentationDate};
   if (grant.type === "State Funded") values["StateProvincial Funds Requested"] = amount.toFixed(2);
   [...ein].forEach((digit,i)=>values["Text"+(i+5)]=digit);
