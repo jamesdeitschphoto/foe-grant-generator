@@ -9,7 +9,7 @@ export async function generateHomeGrant(PDFDocument, templateBytes, charity, gra
   // Clear inherited selections and registration values before filling.
   for (const name of ["Research","Educational Materials","EquipmentSupplies","Aerie","Auxiliary","Joint"]) form.getCheckBox(name).uncheck();
   form.getTextField("OR Canadian Registration").setText("");
-  for (let i=1;i<=11;i++) form.getTextField("Text"+i).setText("");
+  for (let i=1;i<=9;i++) form.getTextField("Text"+i).setText("");
   const values = {"DepartmentSite":charity.department,"Total Amount Included":amount.toFixed(2),"Address":charity.address,"City":charity.city,"StateProv":charity.state,"Zip":charity.zip,"Contact":charity.contact,"Phone":charity.phone,"Email address for organizations contact":charity.email,"Check Payable to 1":charity.payee,"Club Name":"Huntsville","undefined_2":"3263","Presentation Date checks must be cashed within 90 days of issue date 1":grant.presentationDate};
   [...ein].forEach((digit,i)=>values["Text"+(i+1)]=digit);
   for (const [name,value] of Object.entries(values)) form.getTextField(name).setText(String(value ?? ""));
