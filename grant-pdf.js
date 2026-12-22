@@ -20,6 +20,7 @@ export async function generateGrant(PDFDocument, templateBytes, charity, grant) 
   const checks = [fund,grant.organization,grant.type==="State Funded"?"StateProv Funded":"TurnAround DOES NOT REQUIRE STATEPROV APPROVAL",...purposes];
   // Only explicitly allowed fields above the Presentation Date line are modified.
   for (const [name,value] of Object.entries(values)) form.getTextField(name).setText(String(value ?? ""));
-  for (const name of checks) form.getCheckBox(name).check();
+  for (const name of checks) { const box = form.getCheckBox(name); box.check(); box.defaultUpdateAppearances(); }
   return doc.save();
 }
+
